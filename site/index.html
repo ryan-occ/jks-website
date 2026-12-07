@@ -749,6 +749,15 @@ select.m-field__input option { color: var(--color-1); }
 @media (max-width: 760px) { #week .week__big { font-size: 44px; } }
 @media (max-width: 560px) { #nav .nav__name small { display: none; } #nav .nav__cta { white-space: nowrap; } }
 #squads .squads__card:nth-child(4n + 3) { background: #1894b6; color: var(--color-1); }
+#fixtures tbody td:nth-child(3) { white-space: normal; font-weight: 500; }
+@media (min-width: 761px) { #fixtures tbody td:nth-child(2) { width: 16%; } #fixtures tbody td:nth-child(3) { width: auto; } }
+@media (max-width: 760px) {
+  #fixtures tbody tr { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
+  #fixtures tbody th { grid-column: 1 / -1; grid-row: 1; overflow-wrap: anywhere; }
+  #fixtures tbody td:nth-child(3) { grid-column: 1 / -1; grid-row: 2; text-align: left; color: var(--color-5); }
+  #fixtures tbody td:nth-child(2) { grid-column: 1; grid-row: 3; align-self: center; font-weight: 600; }
+  #fixtures tbody td:last-child { grid-column: 2; grid-row: 3; align-self: center; }
+}
 #fees .fees__amount { font-size: clamp(44px, 5.4vw, 84px); }
 #fixtures .fixtures__table a { white-space: nowrap; }
 #contact .contact__status a { color: var(--color-3); }
